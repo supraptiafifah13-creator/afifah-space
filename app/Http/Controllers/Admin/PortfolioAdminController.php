@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Achievement;
 use App\Models\Competency;
 use App\Models\Experience;
+use App\Models\PageVisit;
 use App\Models\PortfolioProfile;
 use App\Models\Project;
 use Illuminate\Http\Request;
@@ -15,6 +16,10 @@ class PortfolioAdminController extends Controller
 {
     public function index()
     {
+        $today = now()->startOfDay();
+        $tomorrow = $today->copy()->addDay();
+        $sevenDaysAgo = now()->subDays(7);
+
         $profile = PortfolioProfile::firstOrCreate([], [
             'full_name' => 'Nur Afifah Uswatun Khasanah',
             'short_name' => 'Nur Afifah U. K.',
@@ -39,6 +44,30 @@ class PortfolioAdminController extends Controller
             'projects' => Project::orderBy('sort_order')->orderByDesc('id')->get(),
             'competencies' => Competency::orderBy('sort_order')->orderByDesc('id')->get(),
             'achievements' => Achievement::orderBy('sort_order')->orderByDesc('id')->get(),
+            'totalVisits' => PageVisit::count(),
+            'uniqueVisitorsToday' => PageVisit::where('visited_at', '>=', $today)
+                ->where('visited_at', '<', $tomorrow)
+                ->distinct()
+                ->count('visitor_hash'),
+            'visitsLastSevenDays' => PageVisit::where('visited_at', '>=', $sevenDaysAgo)
+                ->where('visited_at', '<=', now())
+                ->count(),
+            'topPages' => PageVisit::query()
+                ->select('path')
+                ->selectRaw('COUNT(*) as visits')
+                ->groupBy('path')
+                ->orderByDesc('visits')
+                ->limit(10)
+                ->get(),
+            'topReferrers' => PageVisit::query()
+                ->select('referer_host')
+                ->selectRaw('COUNT(*) as visits')
+                ->whereNotNull('referer_host')
+                ->groupBy('referer_host')
+                ->orderByDesc('visits')
+                ->limit(10)
+                ->get(),
+            'recentVisits' => PageVisit::latest('visited_at')->limit(20)->get(),
         ]);
     }
 
