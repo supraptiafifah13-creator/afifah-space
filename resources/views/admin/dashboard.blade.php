@@ -85,72 +85,8 @@
     border: 1px solid var(--border);
     font-size: 13.5px;
   }
-  .analytics-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  .analytics-stat {
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--bg);
-  }
-  .analytics-stat strong {
-    display: block;
-    color: var(--primary);
-    font-size: 25px;
-    line-height: 1.2;
-  }
-  .analytics-stat span {
-    display: block;
-    margin-top: 5px;
-    color: var(--text);
-    font-size: 12.5px;
-    font-weight: 600;
-  }
-  .analytics-breakdown {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-  .analytics-breakdown h3,
-  .analytics-recent h3 {
-    margin-bottom: 10px;
-    color: var(--dark);
-    font-size: 15px;
-  }
-  .analytics-table-wrap {
-    overflow-x: auto;
-  }
-  .analytics-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  .analytics-table th,
-  .analytics-table td {
-    padding: 9px 10px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    vertical-align: top;
-  }
-  .analytics-table th {
-    color: var(--text);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .analytics-empty {
-    color: var(--text);
-    font-size: 13px;
-  }
   @media (max-width: 768px) {
     .grid-2 { grid-template-columns: 1fr; }
-    .analytics-stats { grid-template-columns: 1fr; }
-    .analytics-breakdown { grid-template-columns: 1fr; }
   }
 </style>
 @endpush
@@ -160,81 +96,6 @@
   @if(session('success'))
     <div class="alert">{{ session('success') }}</div>
   @endif
-
-  <section class="card" aria-labelledby="analytics-title">
-    <h2 id="analytics-title">Analytics Kunjungan Halaman</h2>
-    <div class="analytics-stats">
-      <div class="analytics-stat">
-        <strong>{{ number_format($totalVisits) }}</strong>
-        <span>Total kunjungan</span>
-      </div>
-      <div class="analytics-stat">
-        <strong>{{ number_format($uniqueVisitorsToday) }}</strong>
-        <span>Pengunjung unik hari ini</span>
-      </div>
-      <div class="analytics-stat">
-        <strong>{{ number_format($visitsLastSevenDays) }}</strong>
-        <span>Kunjungan 7 hari terakhir</span>
-      </div>
-    </div>
-
-    <div class="analytics-breakdown">
-      <div>
-        <h3>Halaman Terpopuler</h3>
-        <div class="analytics-table-wrap">
-          <table class="analytics-table">
-            <thead><tr><th>Path</th><th>Kunjungan</th></tr></thead>
-            <tbody>
-              @forelse($topPages as $page)
-                <tr><td>{{ $page->path }}</td><td>{{ number_format($page->visits) }}</td></tr>
-              @empty
-                <tr><td colspan="2" class="analytics-empty">Belum ada data kunjungan.</td></tr>
-              @endforelse
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div>
-        <h3>Sumber Rujukan Teratas</h3>
-        <div class="analytics-table-wrap">
-          <table class="analytics-table">
-            <thead><tr><th>Host</th><th>Kunjungan</th></tr></thead>
-            <tbody>
-              @forelse($topReferrers as $referrer)
-                <tr><td>{{ $referrer->referer_host }}</td><td>{{ number_format($referrer->visits) }}</td></tr>
-              @empty
-                <tr><td colspan="2" class="analytics-empty">Belum ada sumber rujukan.</td></tr>
-              @endforelse
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="analytics-recent">
-      <h3>Kunjungan Terbaru</h3>
-      <div class="analytics-table-wrap">
-        <table class="analytics-table">
-          <thead>
-            <tr><th>Waktu</th><th>Path</th><th>Perangkat</th><th>Browser / Platform</th><th>Referrer</th></tr>
-          </thead>
-          <tbody>
-            @forelse($recentVisits as $visit)
-              <tr>
-                <td>{{ $visit->visited_at->format('d M Y H:i') }}</td>
-                <td>{{ $visit->path }}</td>
-                <td>{{ ucfirst($visit->device_type) }}</td>
-                <td>{{ implode(' / ', array_filter([$visit->browser, $visit->platform])) ?: 'Unknown' }}</td>
-                <td>{{ $visit->referer_host ?? 'Direct' }}</td>
-              </tr>
-            @empty
-              <tr><td colspan="5" class="analytics-empty">Belum ada kunjungan tercatat.</td></tr>
-            @endforelse
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
 
   <!-- 1. Ringkasan Profil & IPK -->
   <form id="sec-profile" class="card" action="{{ route('admin.profile.update', $profile) }}" method="POST" enctype="multipart/form-data">

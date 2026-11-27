@@ -9,6 +9,7 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/css/admin-experience.css',
                 'resources/css/admin-profile.css',
+                'resources/css/admin-analytics.css',
                 'resources/css/admin-project.css',
                 'resources/css/admin-competency.css',
                 'resources/css/admin-achievement.css',

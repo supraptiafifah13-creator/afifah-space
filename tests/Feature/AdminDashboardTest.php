@@ -26,6 +26,13 @@ class AdminDashboardTest extends TestCase
         $response = $this->get(route('admin.dashboard'));
 
         $response->assertOk();
+        $response->assertSee(route('admin.analytics.index'), false);
+        $response->assertSee('Activity', false);
+        $response->assertSeeInOrder([
+            'href="' . route('admin.activities.index') . '"',
+            'href="' . route('admin.analytics.index') . '"',
+        ], false);
+        $response->assertDontSee('Analytics Kunjungan Halaman');
         $response->assertSee(route('admin.profile.update', ['profile' => 1]), false);
         $response->assertSee('name="_method" value="PUT"', false);
         $response->assertSee(route('admin.experiences.store'), false);

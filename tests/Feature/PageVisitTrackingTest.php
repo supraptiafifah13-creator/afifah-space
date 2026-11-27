@@ -93,7 +93,7 @@ class PageVisitTrackingTest extends TestCase
         $this->assertDatabaseCount('page_visits', 0);
     }
 
-    public function test_admin_dashboard_displays_visit_statistics_and_rankings(): void
+    public function test_analytics_menu_displays_visit_statistics_separately_from_profile_and_dashboard(): void
     {
         $today = now();
         foreach ([
@@ -112,7 +112,7 @@ class PageVisitTrackingTest extends TestCase
         }
 
         $this->actingAs(User::factory()->create())
-            ->get(route('admin.dashboard'))
+            ->get(route('admin.analytics.index'))
             ->assertOk()
             ->assertSee('Analytics Kunjungan Halaman')
             ->assertSee('Total kunjungan')
@@ -126,5 +126,13 @@ class PageVisitTrackingTest extends TestCase
             ->assertSee('4')
             ->assertSee('2')
             ->assertSee('3');
+
+        $this->get(route('admin.profile.index'))
+            ->assertOk()
+            ->assertDontSee('Analytics Kunjungan Halaman');
+
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertDontSee('Analytics Kunjungan Halaman');
     }
 }

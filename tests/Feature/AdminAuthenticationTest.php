@@ -16,6 +16,7 @@ class AdminAuthenticationTest extends TestCase
         foreach ([
             'admin.dashboard',
             'admin.profile.index',
+            'admin.analytics.index',
             'admin.experiences.index',
             'admin.projects.index',
             'admin.competencies.index',
@@ -44,7 +45,7 @@ class AdminAuthenticationTest extends TestCase
         $this->post(route('login.attempt'), [
             'email' => $user->email,
             'password' => 'password',
-        ])->assertRedirect(route('admin.dashboard'));
+        ])->assertRedirect(route('admin.profile.index'));
 
         $this->assertAuthenticatedAs($user);
         $this->get(route('admin.dashboard'))

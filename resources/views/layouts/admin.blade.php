@@ -323,7 +323,10 @@
             Awards & Certs
           </a>
           <a href="{{ route('admin.activities.index') }}" class="sidebar-link {{ request()->routeIs('admin.activities.*') ? 'active' : '' }}">
-            Kegiatan
+            Activity
+          </a>
+          <a href="{{ route('admin.analytics.index') }}" class="sidebar-link {{ request()->routeIs('admin.analytics.*') ? 'active' : '' }}">
+            Analytics Kunjungan
           </a>
         </nav>
       </div>

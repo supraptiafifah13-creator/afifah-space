@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\AchievementController;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\CompetencyController;
 use App\Http\Controllers\Admin\ExperienceController;
@@ -24,6 +25,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     // Dashboard Admin
     Route::get('/', [PortfolioAdminController::class, 'index'])->name('dashboard');
+    Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
 
     // 1. Portfolio Profile (CRUD via Modal)
     Route::get('/profile', [PortfolioProfileController::class, 'index'])->name('profile.index');
